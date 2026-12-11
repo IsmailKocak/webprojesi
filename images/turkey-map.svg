@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="100%" height="100%" id="turkey-svg-map">
+  <defs>
+    <filter id="mapShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .region-path {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        stroke: #ffffff;
+        stroke-width: 2.5;
+      }
+      .region-path:hover {
+        filter: brightness(1.12);
+        stroke: #1f2937;
+        stroke-width: 3.5;
+      }
+      .region-label {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        fill: #1f2937;
+        text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+        pointer-events: none;
+      }
+    </style>
+  </defs>
+
+  <g filter="url(#mapShadow)">
+    <!-- 1. MARMARA BÖLGESİ (Pastel Mavi / #72bcd4) -->
+    <path id="reg-marmara" class="region-path" fill="#72bcd4" data-region="Marmara"
+          d="M 50,110 Q 90,60 160,70 Q 210,80 230,120 Q 250,130 260,160 Q 230,180 220,200 Q 180,210 140,220 Q 110,210 90,170 Q 80,140 50,110 Z
+             M 120,130 Q 160,115 190,140 Q 160,160 120,130 Z" />
+    
+    <!-- 2. EGE BÖLGESİ (Pastel Turuncu / #fbb27b) -->
+    <path id="reg-ege" class="region-path" fill="#fbb27b" data-region="Ege"
+          d="M 90,220 Q 140,215 180,205 Q 220,220 240,250 Q 250,290 270,330 Q 230,360 200,380 Q 160,390 140,360 Q 110,320 120,270 Q 85,250 90,220 Z" />
+
+    <!-- 3. AKDENİZ BÖLGESİ (Pastel Sarı-Turuncu / #fcd34d) -->
+    <path id="reg-akdeniz" class="region-path" fill="#fcd34d" data-region="Akdeniz"
+          d="M 190,385 Q 240,355 280,335 Q 350,330 420,340 Q 480,350 560,345 Q 630,350 670,390 Q 660,420 620,410 Q 540,390 480,410 Q 400,430 320,400 Q 240,430 190,385 Z" />
+
+    <!-- 4. İÇ ANADOLU BÖLGESİ (Pastel Gül / #fca5a5) -->
+    <path id="reg-icanadolu" class="region-path" fill="#fca5a5" data-region="İç Anadolu"
+          d="M 265,160 Q 320,150 400,165 Q 460,175 510,185 Q 560,210 570,260 Q 560,320 500,340 Q 420,330 350,320 Q 280,325 250,280 Q 240,220 265,160 Z" />
+
+    <!-- 5. KARADENİZ BÖLGESİ (Pastel Yeşil / #86efac) -->
+    <path id="reg-karadeniz" class="region-path" fill="#86efac" data-region="Karadeniz"
+          d="M 270,145 Q 380,120 480,125 Q 580,120 680,110 Q 780,100 870,120 Q 890,150 860,170 Q 760,180 660,190 Q 560,180 480,165 Q 380,150 270,145 Z" />
+
+    <!-- 6. DOĞU ANADOLU BÖLGESİ (Pastel Mor / #d8b4fe) -->
+    <path id="reg-doguanadolu" class="region-path" fill="#d8b4fe" data-region="Doğu Anadolu"
+          d="M 680,190 Q 770,175 870,150 Q 940,160 970,220 Q 960,280 940,320 Q 880,340 820,330 Q 750,320 700,280 Q 660,240 680,190 Z" />
+
+    <!-- 7. GÜNEYDOĞU ANADOLU BÖLGESİ (Pastel Amber / #fde047) -->
+    <path id="reg-guneydogu" class="region-path" fill="#fde047" data-region="Güneydoğu Anadolu"
+          d="M 580,340 Q 670,330 740,320 Q 820,330 870,350 Q 850,400 780,410 Q 680,400 600,390 Q 570,365 580,340 Z" />
+  </g>
+
+  <!-- Bölge İsimleri / Labels -->
+  <text x="135" y="150" class="region-label" text-anchor="middle">Marmara</text>
+  <text x="175" y="295" class="region-label" text-anchor="middle">Ege</text>
+  <text x="380" y="245" class="region-label" text-anchor="middle">İç Anadolu</text>
+  <text x="560" y="145" class="region-label" text-anchor="middle">Karadeniz</text>
+  <text x="360" y="380" class="region-label" text-anchor="middle">Akdeniz</text>
+  <text x="800" y="235" class="region-label" text-anchor="middle">Doğu Anadolu</text>
+  <text x="710" y="365" class="region-label" text-anchor="middle">Güneydoğu Anadolu</text>
+
+  <!-- Gaziantep Vurgu Noktası (Pin) -->
+  <g transform="translate(630, 365)" style="cursor:pointer;" id="pin-gaziantep">
+    <circle cx="0" cy="0" r="9" fill="#e11d48" stroke="#ffffff" stroke-width="2">
+      <animate attributeName="r" values="8;11;8" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="0" cy="0" r="4" fill="#ffffff" />
+    <text x="12" y="4" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#881337">Gaziantep ★</text>
+  </g>
+</svg>

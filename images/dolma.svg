@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="dolmaPlate" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </radialGradient>
+    <linearGradient id="eggplantSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="pepperSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="60%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <filter id="dShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" fill="#f8fafc"/>
+
+  <!-- Plate -->
+  <ellipse cx="200" cy="155" rx="160" ry="105" fill="url(#dolmaPlate)" filter="url(#dShadow)"/>
+  <ellipse cx="200" cy="155" rx="140" ry="90" fill="#ffffff"/>
+
+  <!-- Kuru Patlıcan Dolmaları (Dark purple/black stuffed dried eggplants) -->
+  <g filter="url(#dShadow)">
+    <!-- Dolma 1 -->
+    <path d="M 120,130 C 130,105 180,110 190,135 C 195,160 140,175 120,130 Z" fill="url(#eggplantSkin)"/>
+    <ellipse cx="180" cy="130" rx="8" ry="12" fill="#d97706" opacity="0.8"/> <!-- Filling visible -->
+
+    <!-- Dolma 2 (Kuru Biber Dolması - Red) -->
+    <path d="M 190,115 C 215,95 260,115 255,145 C 245,170 185,160 190,115 Z" fill="url(#pepperSkin)"/>
+    <ellipse cx="245" cy="135" rx="8" ry="11" fill="#f59e0b" opacity="0.8"/>
+
+    <!-- Dolma 3 (Foreground center) -->
+    <path d="M 150,150 C 170,130 220,140 230,170 C 235,195 160,205 150,150 Z" fill="url(#eggplantSkin)"/>
+    <ellipse cx="215" cy="170" rx="9" ry="14" fill="#d97706" opacity="0.85"/>
+
+    <!-- Dolma 4 (Left) -->
+    <path d="M 95,155 C 110,135 150,150 145,180 C 135,200 90,185 95,155 Z" fill="url(#pepperSkin)"/>
+    <ellipse cx="135" cy="170" rx="7" ry="10" fill="#f59e0b" opacity="0.8"/>
+
+    <!-- Dolma 5 (Right) -->
+    <path d="M 230,140 C 255,120 295,140 285,170 C 275,195 220,185 230,140 Z" fill="url(#eggplantSkin)"/>
+    <ellipse cx="275" cy="160" rx="8" ry="12" fill="#d97706" opacity="0.85"/>
+  </g>
+
+  <!-- Pomegranate Molasses Gloss & Olive Oil Sheen (Nar Ekşisi ve Zeytinyağı Parıltısı) -->
+  <path d="M 140,135 Q 160,120 180,140" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+  <path d="M 165,160 Q 185,145 210,165" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.5"/>
+  <path d="M 205,125 Q 225,115 240,130" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+
+  <!-- Lemon Slices on side -->
+  <path d="M 80,120 A 25 25 0 0 1 120,120 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5" transform="rotate(-30 100 120)"/>
+  <!-- Fresh Mint Sprig -->
+  <path d="M 280,185 Q 300,175 305,190 Q 290,195 280,185 Z" fill="#16a34a"/>
+  <path d="M 285,195 Q 305,200 310,215 Q 295,210 285,195 Z" fill="#15803d"/>
+</svg>

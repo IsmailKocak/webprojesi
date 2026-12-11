@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaziantep Yöresel Lezzetleri | Türk Mutfağı</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       ÜST MENÜ / NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.svg" alt="Türk Mutfağı Logo" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title">Türk Mutfağı</span>
+            <span class="brand-subtitle">81 İlde, 81 Lezzet</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="iller.html" class="nav-link active">İller</a></li>
+          <li><a href="arama.html" class="nav-link">Yemekler</a></li>
+          <li><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="arama.html" class="nav-search-btn" title="Yemek ve İl Ara">
+            <span>🔍</span> Ara
+          </a>
+          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menüyü Aç">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ekmek Kırıntısı (Breadcrumb) Navigasyonu -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+        <li class="breadcrumb-separator">&gt;</li>
+        <li class="breadcrumb-item"><a href="iller.html">İller</a></li>
+        <li class="breadcrumb-separator">&gt;</li>
+        <li class="breadcrumb-item active" aria-current="page">Gaziantep</li>
+      </ol>
+    </nav>
+
+    <!-- Şehir Başlık ve Banner Alanı -->
+    <section class="city-banner">
+      <div class="container city-banner-content">
+        <h1 class="city-banner-title">Gaziantep</h1>
+        <p class="city-banner-desc">Tarihi, kültürü ve lezzetleriyle Türkiye'nin gastronomi başkenti.</p>
+        <div class="city-banner-tags">
+          <span class="city-banner-tag">🌟 UNESCO Tescilli Mutfak</span>
+          <span class="city-banner-tag">📍 Güneydoğu Anadolu</span>
+          <span class="city-banner-tag">🥘 400+ Tescilli Yöresel Tarif</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori Filtre Butonları -->
+    <div class="category-filter-bar">
+      <button class="filter-pill active" data-category="all">Tümü (8)</button>
+      <button class="filter-pill" data-category="Tatlı">Tatlılar (3)</button>
+      <button class="filter-pill" data-category="Et Yemeği">Et Yemekleri (2)</button>
+      <button class="filter-pill" data-category="Çorba">Çorbalar (2)</button>
+      <button class="filter-pill" data-category="Zeytinyağlı">Zeytinyağlılar (1)</button>
+    </div>
+
+    <!-- Yöresel Yemekler Izgarası (Prototipteki 8 Yemek) -->
+    <section class="section" style="padding-top: 0;">
+      <div class="food-grid">
+        <!-- 1. Antep Baklavası (Tatlı) - Detay sayfasına bağlanır -->
+        <article class="food-card" data-category="Tatlı">
+          <div class="food-card-img-wrap">
+            <img src="images/baklava.svg" alt="Antep Baklavası" class="food-card-img">
+            <span class="food-card-badge">Tatlı</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Antep Baklavası</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">İncecik yufkası, bol yeşil fıstığı ve doğal sade yağıyla meşhur dünya lezzeti.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.8 (232)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Ali Nazik (Et Yemeği) -->
+        <article class="food-card" data-category="Et Yemeği">
+          <div class="food-card-img-wrap">
+            <img src="images/ali-nazik.svg" alt="Ali Nazik" class="food-card-img">
+            <span class="food-card-badge">Et Yemeği</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Ali Nazik</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">Közlenmiş patlıcanlı sarımsaklı süzme yoğurt yatağında leziz kuzu eti sote.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.9 (195)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Beyran Çorbası (Çorba) -->
+        <article class="food-card" data-category="Çorba">
+          <div class="food-card-img-wrap">
+            <img src="images/beyran.svg" alt="Beyran Çorbası" class="food-card-img">
+            <span class="food-card-badge">Çorba</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Beyran Çorbası</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">Bakır tabakta bol sarımsak, pirinç ve kuzu gerdan etiyle hazırlanan şifa kaynağı.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.9 (310)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Kebap Çeşitleri (Et Yemeği) -->
+        <article class="food-card" data-category="Et Yemeği">
+          <div class="food-card-img-wrap">
+            <img src="images/kebap.svg" alt="Kebap Çeşitleri" class="food-card-img">
+            <span class="food-card-badge">Et Yemeği</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Kebap Çeşitleri</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">Zırh kıyması, özel baharatlar ve meşe kömürü ateşinde pişen nefis şiş kebaplar.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.8 (260)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Yuvalama (Çorba) -->
+        <article class="food-card" data-category="Çorba">
+          <div class="food-card-img-wrap">
+            <img src="images/yuvalama.svg" alt="Yuvalama Çorbası" class="food-card-img">
+            <span class="food-card-badge">Çorba</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Yuvalama</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">Minik köfteler, nohut ve yoğurtlu sosun kızdırılmış nane ile eşsiz buluşması.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.7 (178)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Kuru Dolma (Zeytinyağlı) -->
+        <article class="food-card" data-category="Zeytinyağlı">
+          <div class="food-card-img-wrap">
+            <img src="images/dolma.svg" alt="Antep Kuru Dolması" class="food-card-img">
+            <span class="food-card-badge">Zeytinyağlı</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Dolma</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">Güneşte kurutulmuş patlıcan ve biberlerin ekşili, baharatlı pirinç içiyle doldurulması.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.8 (215)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Şıllık Tatlısı (Tatlı) -->
+        <article class="food-card" data-category="Tatlı">
+          <div class="food-card-img-wrap">
+            <img src="images/sillik.svg" alt="Şıllık Tatlısı" class="food-card-img">
+            <span class="food-card-badge">Tatlı</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Şıllık Tatlısı</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">İnce akıtma krep hamuru, bol ceviz ve sıcak tereyağlı şerbetiyle geleneksel lezzet.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.6 (124)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Katmer (Tatlı) -->
+        <article class="food-card" data-category="Tatlı">
+          <div class="food-card-img-wrap">
+            <img src="images/katmer.svg" alt="Antep Katmeri" class="food-card-img">
+            <span class="food-card-badge">Tatlı</span>
+          </div>
+          <div class="food-card-body">
+            <h3 class="food-card-title">Katmer</h3>
+            <span class="food-card-city">Gaziantep</span>
+            <p class="food-card-desc">Tül kadar ince açılan hamurun kaymak ve yeşil fıstıkla fırınlanıp sıcacık servis edilmesi.</p>
+            <div class="food-card-footer">
+              <span class="food-card-rating"><span class="star">★</span> 4.9 (340)</span>
+              <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Türk Mutfağı Projesi - Web Tasarım Dersi. Tüm Hakları Saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yemek Arama ve Filtreleme | Türk Mutfağı</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       ÜST MENÜ / NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.svg" alt="Türk Mutfağı Logo" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title">Türk Mutfağı</span>
+            <span class="brand-subtitle">81 İlde, 81 Lezzet</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="iller.html" class="nav-link">İller</a></li>
+          <li><a href="arama.html" class="nav-link active">Yemekler</a></li>
+          <li><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="arama.html" class="nav-search-btn" title="Yemek ve İl Ara">
+            <span>🔍</span> Ara
+          </a>
+          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menüyü Aç">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       ARAMA HERO BANNER'I
+       ======================================================================== -->
+  <section class="hero-section" style="padding: 50px 0 40px 0; background-position: center bottom;">
+    <div class="container hero-content">
+      <div class="hero-search-box" style="margin-bottom: 16px;">
+        <input type="text" id="searchPageInput" value="mantı" placeholder="Yemek veya il adı yazın...">
+        <button type="button" id="searchPageBtn" class="hero-search-btn">
+          <span>🔍</span> Ara
+        </button>
+      </div>
+      <p id="searchResultTitle" style="color: #fef08a; font-size: 1.1rem; font-weight: 500;">
+        "mantı" araması için sonuçlar
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ARAMA SONUÇLARI VE FİLTRELEME ALANI (2 KOLONLU DÜZEN)
+       ======================================================================== -->
+  <main class="section">
+    <div class="container">
+      <div class="search-results-layout">
+        
+        <!-- SOL SÜTUN: FİLTRELEME PANELİ -->
+        <aside class="search-sidebar">
+          <h2 class="sidebar-title">Filtrele</h2>
+
+          <!-- Filtre 1: İl Seçimi -->
+          <div class="filter-group">
+            <label for="filterCitySelect" class="filter-label">İl Seçin</label>
+            <select id="filterCitySelect" class="filter-select">
+              <option value="all" selected>Tümü (Tüm İller)</option>
+              <option value="adana">Adana</option>
+              <option value="ankara">Ankara</option>
+              <option value="bursa">Bursa</option>
+              <option value="diyarbakır">Diyarbakır</option>
+              <option value="erzurum">Erzurum</option>
+              <option value="gaziantep">Gaziantep</option>
+              <option value="hatay">Hatay</option>
+              <option value="istanbul">İstanbul</option>
+              <option value="izmir">İzmir</option>
+              <option value="kayseri">Kayseri</option>
+              <option value="konya">Konya</option>
+              <option value="nevşehir">Nevşehir</option>
+              <option value="sakarya">Sakarya</option>
+              <option value="sivas">Sivas</option>
+              <option value="şanlıurfa">Şanlıurfa</option>
+              <option value="trabzon">Trabzon</option>
+            </select>
+          </div>
+
+          <!-- Filtre 2: Kategori -->
+          <div class="filter-group">
+            <label for="filterCatSelect" class="filter-label">Kategori</label>
+            <select id="filterCatSelect" class="filter-select">
+              <option value="all" selected>Tümü (Tüm Kategoriler)</option>
+              <option value="ana yemek">Ana Yemek</option>
+              <option value="tatlı">Tatlı</option>
+              <option value="çorba">Çorba</option>
+              <option value="zeytinyağlı">Zeytinyağlı</option>
+            </select>
+          </div>
+
+          <!-- Filtre 3: Zorluk Seviyesi -->
+          <div class="filter-group">
+            <span class="filter-label">Zorluk Seviyesi</span>
+            <label class="filter-checkbox-item">
+              <input type="checkbox" class="filter-diff-check" value="kolay"> Kolay
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="checkbox" class="filter-diff-check" value="orta"> Orta
+            </label>
+            <label class="filter-checkbox-item">
+              <input type="checkbox" class="filter-diff-check" value="zor"> Zor
+            </label>
+          </div>
+
+          <!-- Filtre 4: Sıralama -->
+          <div class="filter-group">
+            <label for="searchSortSelect" class="filter-label">Sırala</label>
+            <select id="searchSortSelect" class="filter-select">
+              <option value="default" selected>Varsayılan Sıra</option>
+              <option value="rating-desc">Puana Göre (Yüksekten Düşüğe)</option>
+              <option value="rating-asc">Puana Göre (Düşükten Yükseğe)</option>
+              <option value="name-asc">Yemek Adı (A - Z)</option>
+              <option value="name-desc">Yemek Adı (Z - A)</option>
+              <option value="city-asc">İl Adı (A - Z)</option>
+            </select>
+          </div>
+
+          <!-- Filtre Temizleme Butonu -->
+          <button type="button" class="btn-clear-filter" id="btnClearFilters">Filtreleri Temizle ✕</button>
+        </aside>
+
+        <!-- SAĞ SÜTUN: ARAMA SONUCU KARTLARI LİSTESİ -->
+        <section class="results-content">
+          <div id="citySearchSuggestion" class="cultural-info-box" style="display: none; margin-bottom: 18px;"></div>
+          <p id="searchEmptyMsg" class="empty-results-msg" style="display: none;">
+            Arama ve filtreleme kriterlerinize uygun tarif bulunamadı.
+          </p>
+          <div class="results-list" id="resultsListContainer">
+
+            <!-- Sonuç 1: Kayseri Mantısı -->
+            <article class="search-result-card" data-title="Kayseri Mantısı" data-city="kayseri" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/manti.svg" alt="Kayseri Mantısı" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Kayseri Mantısı</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Kayseri</span>
+                  <span>•</span>
+                  <span>★ 4.9 (245 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  İnce açılmış hamur bohçalarında baharatlı kıyma, sarımsaklı süzme yoğurt ve kızgın tereyağlı pul biber sosu.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="yemek-detay.html" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">Tarifi Gör →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 2: Sivas Mantısı -->
+            <article class="search-result-card" data-title="Sivas Mantısı" data-city="sivas" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/manti.svg" alt="Sivas Mantısı" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Sivas Mantısı</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Sivas</span>
+                  <span>•</span>
+                  <span>★ 4.7 (132 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Geleneksel üçgen kesimi ve zengin etli harcıyla fırınlanıp yoğurt sosuyla servis edilen Sivas klasiği.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="yemek-detay.html" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">Tarifi Gör →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 3: Taraklı Mantısı -->
+            <article class="search-result-card" data-title="Taraklı Mantısı" data-city="sakarya" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/manti.svg" alt="Taraklı Mantısı" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Taraklı Mantısı</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Sakarya</span>
+                  <span>•</span>
+                  <span>★ 4.5 (87 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Özel tarak kalıbıyla şekillendirilen, taze cevizli veya yoğurtlu sos ile sunulan tarihi Osmanlı lezzeti.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="yemek-detay.html" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">Tarifi Gör →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 4: Antep Baklavası -->
+            <article class="search-result-card" data-title="Antep Baklavası" data-city="gaziantep" data-category="tatlı" data-difficulty="zor">
+              <img src="images/baklava.svg" alt="Antep Baklavası" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Antep Baklavası</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Gaziantep</span>
+                  <span>•</span>
+                  <span>★ 4.8 (232 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  İncecik 40 kat yufka, bol boz Antep fıstığı ve sade yağ ile hazırlanan coğrafi işaretli tatlı.
+                </p>
+                <span class="result-badge">Tatlı</span>
+              </div>
+              <div>
+                <a href="yemek-detay.html" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">Tarifi Gör →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 5: Ali Nazik -->
+            <article class="search-result-card" data-title="Ali Nazik" data-city="gaziantep" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/ali-nazik.svg" alt="Ali Nazik" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Ali Nazik</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Gaziantep</span>
+                  <span>•</span>
+                  <span>★ 4.9 (195 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Közlenmiş patlıcanlı sarımsaklı süzme yoğurt yatağı üzerinde tereyağlı kuzu eti sote.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Gaziantep" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 6: Beyran Çorbası -->
+            <article class="search-result-card" data-title="Beyran Çorbası" data-city="gaziantep" data-category="çorba" data-difficulty="orta">
+              <img src="images/beyran.svg" alt="Beyran Çorbası" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Beyran Çorbası</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Gaziantep</span>
+                  <span>•</span>
+                  <span>★ 4.9 (310 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Bakır sahanda pirinç, didilmiş kuzu gerdan eti, sarımsak ve acı pul biber ile harlanan geleneksel çorba.
+                </p>
+                <span class="result-badge">Çorba</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Gaziantep" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 7: Hamsi Tava -->
+            <article class="search-result-card" data-title="Hamsi Tava" data-city="trabzon" data-category="ana yemek" data-difficulty="kolay">
+              <img src="images/hamsi.svg" alt="Trabzon Hamsi Tava" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Hamsi Tava</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Trabzon</span>
+                  <span>•</span>
+                  <span>★ 4.7 (189 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Mısır ununa bulanarak tavada dairesel dizilip çıtır çıtır kızartılan Karadeniz klasiği.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Trabzon" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 8: Testi Kebabı -->
+            <article class="search-result-card" data-title="Testi Kebabı" data-city="nevşehir" data-category="ana yemek" data-difficulty="zor">
+              <img src="images/testi-kebabi.svg" alt="Testi Kebabı" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Testi Kebabı</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Nevşehir</span>
+                  <span>•</span>
+                  <span>★ 4.6 (142 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Toprak testi içinde ağzı hamurla mühürlenip odun ateşinde pişen Kapadokya usulü et güveci.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Nev%C5%9Fehir" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 9: Adana Kebabı -->
+            <article class="search-result-card" data-title="Adana Kebabı" data-city="adana" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/kebap.svg" alt="Adana Kebabı" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Adana Kebabı</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Adana</span>
+                  <span>•</span>
+                  <span>★ 4.9 (412 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Zırh kıyması, kuyruk yağı ve kırmızı kapya biberle meşe közünde pişen tescilli kebap.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Adana" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 10: Ankara Tava -->
+            <article class="search-result-card" data-title="Ankara Tava" data-city="ankara" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/ali-nazik.svg" alt="Ankara Tava" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Ankara Tava</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Ankara</span>
+                  <span>•</span>
+                  <span>★ 4.7 (164 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Arpa şehriye pilavı üzerinde ağır ağır fırınlanmış kuzu incik ile hazırlanan başkent klasiği.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Ankara" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 11: Zeytinyağlı Kuru Dolma -->
+            <article class="search-result-card" data-title="Zeytinyağlı Kuru Dolma" data-city="gaziantep" data-category="zeytinyağlı" data-difficulty="orta">
+              <img src="images/dolma.svg" alt="Kuru Dolma" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Zeytinyağlı Kuru Dolma</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Gaziantep</span>
+                  <span>•</span>
+                  <span>★ 4.8 (215 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Güneşte kurutulmuş patlıcan ve biberlerin sumaklı, nar ekşili pirinç harcıyla doldurulması.
+                </p>
+                <span class="result-badge">Zeytinyağlı</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Gaziantep" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 12: Antep Katmeri -->
+            <article class="search-result-card" data-title="Antep Katmeri" data-city="gaziantep" data-category="tatlı" data-difficulty="orta">
+              <img src="images/katmer.svg" alt="Antep Katmeri" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Antep Katmeri</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Gaziantep</span>
+                  <span>•</span>
+                  <span>★ 4.9 (340 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  İnce açılmış hamur içinde kaymak ve bol Antep fıstığı ile taş fırında çıtır pişirilen sabah tatlısı.
+                </p>
+                <span class="result-badge">Tatlı</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Gaziantep" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 13: Şıllık Tatlısı -->
+            <article class="search-result-card" data-title="Şıllık Tatlısı" data-city="şanlıurfa" data-category="tatlı" data-difficulty="kolay">
+              <img src="images/sillik.svg" alt="Şıllık Tatlısı" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Şıllık Tatlısı</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Şanlıurfa</span>
+                  <span>•</span>
+                  <span>★ 4.6 (124 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  İnce krep katları arasında bol ceviz ve sıcak sade yağlı şerbetle sunulan yöresel tatlı.
+                </p>
+                <span class="result-badge">Tatlı</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=%C5%9Eanl%C4%B1urfa" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 14: İskender Kebap (Bursa) -->
+            <article class="search-result-card" data-title="İskender Kebap" data-city="bursa" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/kebap.svg" alt="İskender Kebap" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">İskender Kebap</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Bursa</span>
+                  <span>•</span>
+                  <span>★ 4.9 (380 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Tırnak pide üzerinde yaprak döner, domates sosu, süzme yoğurt ve kızgın tereyağı lezzeti.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Bursa" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 15: Etli Ekmek (Konya) -->
+            <article class="search-result-card" data-title="Etli Ekmek" data-city="konya" data-category="ana yemek" data-difficulty="orta">
+              <img src="images/kebap.svg" alt="Konya Etli Ekmek" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Etli Ekmek</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Konya</span>
+                  <span>•</span>
+                  <span>★ 4.8 (290 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  İnce uzun açılan hamur üzerine satır kıyması, domates ve biberle taş fırında pişen Konya simgesi.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Konya" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 16: İzmir Köfte (İzmir) -->
+            <article class="search-result-card" data-title="İzmir Köfte" data-city="izmir" data-category="ana yemek" data-difficulty="kolay">
+              <img src="images/testi-kebabi.svg" alt="İzmir Köfte" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">İzmir Köfte</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">İzmir</span>
+                  <span>•</span>
+                  <span>★ 4.7 (210 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Patates dilimleri, yeşil biber ve kekikli domates sosuyla fırınlanan Ege mutfağı klasiği.
+                </p>
+                <span class="result-badge">Ana Yemek</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=%C4%B0zmir" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+            <!-- Sonuç 17: Yuvalama Çorbası -->
+            <article class="search-result-card" data-title="Yuvalama Çorbası" data-city="gaziantep" data-category="çorba" data-difficulty="zor">
+              <img src="images/yuvalama.svg" alt="Yuvalama Çorbası" class="result-card-img">
+              <div class="result-card-info">
+                <h3 class="result-card-title">Yuvalama Çorbası</h3>
+                <div class="result-card-meta">
+                  <span class="result-card-city">Gaziantep</span>
+                  <span>•</span>
+                  <span>★ 4.7 (178 yorum)</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted);">
+                  Minik köfteler, nohut, süzme yoğurt ve kızdırılmış naneli yağ ile hazırlanan bayram yemeği.
+                </p>
+                <span class="result-badge">Çorba</span>
+              </div>
+              <div>
+                <a href="il-detay.html?il=Gaziantep" class="btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">İle Git →</a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Sayfalama (Pagination: < 1 2 3 4 5 >) -->
+          <div class="pagination-wrap">
+            <button class="page-btn" aria-label="Önceki Sayfa">&lt;</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn" aria-label="Sonraki Sayfa">&gt;</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Türk Mutfağı Projesi - Web Tasarım Dersi. Tüm Hakları Saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İllerimizi Keşfedin | Türk Mutfağı - 81 İlde, 81 Lezzet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       ÜST MENÜ / NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.svg" alt="Türk Mutfağı Logo" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title">Türk Mutfağı</span>
+            <span class="brand-subtitle">81 İlde, 81 Lezzet</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="iller.html" class="nav-link active">İller</a></li>
+          <li><a href="arama.html" class="nav-link">Yemekler</a></li>
+          <li><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="arama.html" class="nav-search-btn" title="Yemek ve İl Ara">
+            <span>🔍</span> Ara
+          </a>
+          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menüyü Aç">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- Sayfa Başlığı -->
+      <div class="section-title-wrap">
+        <h1 class="section-title">İllerimizi Keşfedin</h1>
+        <p class="section-subtitle">Aşağıdaki haritadan veya listeyi kullanarak bir il seçin ve o ilin yöresel yemeklerini inceleyin.</p>
+      </div>
+
+      <!-- ====================================================================
+           1. ETKİLEŞİMLİ TÜRKİYE HARİTASI VE BÖLGE LEJANTI
+           ==================================================================== -->
+      <div class="map-section">
+        <div class="map-container">
+          <!-- İnteraktif SVG Harita -->
+          <svg viewBox="0 0 1000 480" width="100%" height="100%" id="turkey-svg-map">
+            <defs>
+              <filter id="mapShadow" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.12"/>
+              </filter>
+            </defs>
+
+            <g filter="url(#mapShadow)">
+              <!-- Marmara -->
+              <path id="reg-marmara" class="region-path" fill="#72bcd4" data-region="Marmara"
+                    d="M 50,110 Q 90,60 160,70 Q 210,80 230,120 Q 250,130 260,160 Q 230,180 220,200 Q 180,210 140,220 Q 110,210 90,170 Q 80,140 50,110 Z
+                       M 120,130 Q 160,115 190,140 Q 160,160 120,130 Z" />
+              
+              <!-- Ege -->
+              <path id="reg-ege" class="region-path" fill="#fbb27b" data-region="Ege"
+                    d="M 90,220 Q 140,215 180,205 Q 220,220 240,250 Q 250,290 270,330 Q 230,360 200,380 Q 160,390 140,360 Q 110,320 120,270 Q 85,250 90,220 Z" />
+
+              <!-- Akdeniz -->
+              <path id="reg-akdeniz" class="region-path" fill="#fcd34d" data-region="Akdeniz"
+                    d="M 190,385 Q 240,355 280,335 Q 350,330 420,340 Q 480,350 560,345 Q 630,350 670,390 Q 660,420 620,410 Q 540,390 480,410 Q 400,430 320,400 Q 240,430 190,385 Z" />
+
+              <!-- İç Anadolu -->
+              <path id="reg-icanadolu" class="region-path" fill="#fca5a5" data-region="İç Anadolu"
+                    d="M 265,160 Q 320,150 400,165 Q 460,175 510,185 Q 560,210 570,260 Q 560,320 500,340 Q 420,330 350,320 Q 280,325 250,280 Q 240,220 265,160 Z" />
+
+              <!-- Karadeniz -->
+              <path id="reg-karadeniz" class="region-path" fill="#86efac" data-region="Karadeniz"
+                    d="M 270,145 Q 380,120 480,125 Q 580,120 680,110 Q 780,100 870,120 Q 890,150 860,170 Q 760,180 660,190 Q 560,180 480,165 Q 380,150 270,145 Z" />
+
+              <!-- Doğu Anadolu -->
+              <path id="reg-doguanadolu" class="region-path" fill="#d8b4fe" data-region="Doğu Anadolu"
+                    d="M 680,190 Q 770,175 870,150 Q 940,160 970,220 Q 960,280 940,320 Q 880,340 820,330 Q 750,320 700,280 Q 660,240 680,190 Z" />
+
+              <!-- Güneydoğu Anadolu -->
+              <path id="reg-guneydogu" class="region-path" fill="#fde047" data-region="Güneydoğu Anadolu"
+                    d="M 580,340 Q 670,330 740,320 Q 820,330 870,350 Q 850,400 780,410 Q 680,400 600,390 Q 570,365 580,340 Z" />
+            </g>
+
+            <!-- Harita Bölge İsimleri -->
+            <text x="135" y="150" class="region-label" text-anchor="middle">Marmara</text>
+            <text x="175" y="295" class="region-label" text-anchor="middle">Ege</text>
+            <text x="380" y="245" class="region-label" text-anchor="middle">İç Anadolu</text>
+            <text x="560" y="145" class="region-label" text-anchor="middle">Karadeniz</text>
+            <text x="360" y="380" class="region-label" text-anchor="middle">Akdeniz</text>
+            <text x="800" y="235" class="region-label" text-anchor="middle">Doğu Anadolu</text>
+            <text x="710" y="365" class="region-label" text-anchor="middle">Güneydoğu Anadolu</text>
+
+            <!-- Gaziantep Pin Noktası -->
+            <a href="il-detay.html">
+              <g transform="translate(630, 365)" style="cursor:pointer;" id="pin-gaziantep">
+                <circle cx="0" cy="0" r="10" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="0" cy="0" r="4" fill="#ffffff" />
+                <text x="14" y="5" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="bold" fill="#991b1b">Gaziantep ★</text>
+              </g>
+            </a>
+          </svg>
+        </div>
+
+        <!-- 7 Bölge Renk Lejantı -->
+        <div class="map-legend">
+          <button class="legend-item active" data-region="all">
+            <span class="legend-color-dot" style="background-color: #4b5563;"></span> Tümü
+          </button>
+          <button class="legend-item" data-region="Marmara">
+            <span class="legend-color-dot" style="background-color: var(--region-marmara);"></span> Marmara
+          </button>
+          <button class="legend-item" data-region="Ege">
+            <span class="legend-color-dot" style="background-color: var(--region-ege);"></span> Ege
+          </button>
+          <button class="legend-item" data-region="Akdeniz">
+            <span class="legend-color-dot" style="background-color: var(--region-akdeniz);"></span> Akdeniz
+          </button>
+          <button class="legend-item" data-region="İç Anadolu">
+            <span class="legend-color-dot" style="background-color: var(--region-icanadolu);"></span> İç Anadolu
+          </button>
+          <button class="legend-item" data-region="Karadeniz">
+            <span class="legend-color-dot" style="background-color: var(--region-karadeniz);"></span> Karadeniz
+          </button>
+          <button class="legend-item" data-region="Doğu Anadolu">
+            <span class="legend-color-dot" style="background-color: var(--region-doguanadolu);"></span> Doğu Anadolu
+          </button>
+          <button class="legend-item" data-region="Güneydoğu Anadolu">
+            <span class="legend-color-dot" style="background-color: var(--region-guneydogu);"></span> Güneydoğu Anadolu
+          </button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           2. İL LİSTESİ BÖLÜMÜ (CANLI ARAMA & BUTONLAR)
+           ==================================================================== -->
+      <section class="city-list-section" id="cityListSection">
+        <h2 style="font-size: 1.5rem; margin-bottom: 20px; text-align: center; color: var(--color-primary-dark);">İl Listesi</h2>
+
+        <!-- İl Arama Kutusu -->
+        <div class="city-search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="citySearchInput" placeholder="İl adı ile ara... (Örn: Gaziantep, Kayseri)">
+        </div>
+
+        <!-- İller Izgarası (Grid) -->
+        <div class="city-grid" id="cityGrid">
+          <!-- Prototipte İlk Görünen İller -->
+          <a href="il-detay.html" class="city-btn" data-region="Akdeniz">Adana</a>
+          <a href="il-detay.html" class="city-btn" data-region="Güneydoğu Anadolu">Adıyaman</a>
+          <a href="il-detay.html" class="city-btn" data-region="Ege">Afyonkarahisar</a>
+          <a href="il-detay.html" class="city-btn" data-region="Doğu Anadolu">Ağrı</a>
+          <a href="il-detay.html" class="city-btn" data-region="Karadeniz">Amasya</a>
+          <a href="il-detay.html" class="city-btn" data-region="İç Anadolu">Ankara</a>
+          <a href="il-detay.html" class="city-btn" data-region="Akdeniz">Antalya</a>
+          <a href="il-detay.html" class="city-btn" data-region="Karadeniz">Artvin</a>
+          <a href="il-detay.html" class="city-btn" data-region="Ege">Aydın</a>
+          <a href="il-detay.html" class="city-btn" data-region="Marmara">Balıkesir</a>
+          <a href="il-detay.html" class="city-btn" data-region="Marmara">Bilecik</a>
+          <a href="il-detay.html" class="city-btn" data-region="Doğu Anadolu">Bingöl</a>
+          <a href="il-detay.html" class="city-btn" data-region="Marmara">Bursa</a>
+          <a href="il-detay.html" class="city-btn" data-region="Güneydoğu Anadolu">Diyarbakır</a>
+          <a href="il-detay.html" class="city-btn" data-region="İç Anadolu">Eskişehir</a>
+          <!-- Gaziantep - Örnek Şehir (Vurgulanmış) -->
+          <a href="il-detay.html" class="city-btn highlight" data-region="Güneydoğu Anadolu">★ Gaziantep</a>
+          <a href="il-detay.html" class="city-btn" data-region="Akdeniz">Hatay</a>
+          <a href="il-detay.html" class="city-btn" data-region="Marmara">İstanbul</a>
+          <a href="il-detay.html" class="city-btn" data-region="Ege">İzmir</a>
+          <a href="arama.html?q=mant%C4%B1" class="city-btn" data-region="İç Anadolu">Kayseri</a>
+          <a href="il-detay.html" class="city-btn" data-region="İç Anadolu">Konya</a>
+          <a href="il-detay.html" class="city-btn" data-region="Karadeniz">Rize</a>
+          <a href="il-detay.html" class="city-btn" data-region="Güneydoğu Anadolu">Şanlıurfa</a>
+          <a href="il-detay.html" class="city-btn" data-region="Karadeniz">Trabzon</a>
+
+          <!-- "Tüm İlleri Göster" ile açılan ek iller -->
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Bitlis</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Bolu</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Akdeniz">Burdur</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Marmara">Çanakkale</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Çankırı</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Çorum</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Ege">Denizli</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Marmara">Edirne</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Elazığ</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Erzincan</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Erzurum</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Giresun</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Gümüşhane</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Hakkari</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Akdeniz">Isparta</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Akdeniz">Mersin</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Kars</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Kastamonu</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Marmara">Kırklareli</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Kırşehir</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Marmara">Kocaeli</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Ege">Kütahya</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Malatya</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Ege">Manisa</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Akdeniz">Kahramanmaraş</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Güneydoğu Anadolu">Mardin</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Ege">Muğla</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Muş</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Nevşehir</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Niğde</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Ordu</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Marmara">Sakarya</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Samsun</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Güneydoğu Anadolu">Siirt</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Sinop</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Sivas</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Marmara">Tekirdağ</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Tokat</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Tunceli</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Ege">Uşak</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Van</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Yozgat</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Zonguldak</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Aksaray</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Bayburt</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Karaman</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="İç Anadolu">Kırıkkale</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Güneydoğu Anadolu">Batman</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Güneydoğu Anadolu">Şırnak</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Bartın</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Ardahan</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Doğu Anadolu">Iğdır</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Marmara">Yalova</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Karabük</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Güneydoğu Anadolu">Kilis</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Akdeniz">Osmaniye</a>
+          <a href="il-detay.html" class="city-btn extra-city" style="display:none;" data-region="Karadeniz">Düzce</a>
+        </div>
+
+        <!-- Tüm İlleri Göster Butonu -->
+        <div class="city-show-more-wrap">
+          <button class="btn-show-more" id="btnShowMore">Tüm İlleri Göster ▼</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Türk Mutfağı Projesi - Web Tasarım Dersi. Tüm Hakları Saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

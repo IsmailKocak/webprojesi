@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" width="1400" height="600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c2833"/>
+      <stop offset="40%" stop-color="#34495e"/>
+      <stop offset="70%" stop-color="#7b5e43"/>
+      <stop offset="100%" stop-color="#a06e3b"/>
+    </linearGradient>
+    <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5a452a"/>
+      <stop offset="100%" stop-color="#2a1f14"/>
+    </linearGradient>
+    <linearGradient id="stoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#937a54"/>
+      <stop offset="50%" stop-color="#775d3c"/>
+      <stop offset="100%" stop-color="#4e3b24"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="75%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#ffdd99" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#d48c46" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="darkOverlay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0c121c" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#0c121c" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0c121c" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1400" height="600" fill="url(#skyGrad)"/>
+  <rect width="1400" height="600" fill="url(#sunGlow)"/>
+
+  <!-- Distant Mountains -->
+  <path d="M0,450 Q250,380 500,430 T1000,410 T1400,440 L1400,600 L0,600 Z" fill="#3b2b1d" opacity="0.7"/>
+
+  <!-- Gaziantep Castle Hill -->
+  <path d="M650,550 Q850,320 1100,340 Q1300,360 1400,420 L1400,600 L650,600 Z" fill="url(#hillGrad)"/>
+
+  <!-- Castle Walls & Towers (Gaziantep Kalesi Silueti) -->
+  <g fill="url(#stoneGrad)">
+    <!-- Tower 1 -->
+    <rect x="880" y="270" width="65" height="130" rx="3"/>
+    <polygon points="875,270 950,270 945,260 880,260"/>
+    <rect x="885" y="252" width="10" height="10"/>
+    <rect x="900" y="252" width="10" height="10"/>
+    <rect x="915" y="252" width="10" height="10"/>
+    <rect x="930" y="252" width="10" height="10"/>
+    <circle cx="912" cy="305" r="5" fill="#1e150b"/>
+
+    <!-- Curtain Wall -->
+    <polygon points="945,300 1060,310 1060,400 945,400"/>
+    <rect x="955" y="295" width="12" height="7"/>
+    <rect x="980" y="298" width="12" height="7"/>
+    <rect x="1005" y="301" width="12" height="7"/>
+    <rect x="1030" y="304" width="12" height="7"/>
+
+    <!-- Main Bastion -->
+    <rect x="1060" y="250" width="90" height="160" rx="4"/>
+    <polygon points="1055,250 1155,250 1150,238 1060,238"/>
+    <rect x="1065" y="230" width="12" height="10"/>
+    <rect x="1085" y="230" width="12" height="10"/>
+    <rect x="1105" y="230" width="12" height="10"/>
+    <rect x="1125" y="230" width="12" height="10"/>
+    <rect x="1098" y="280" width="14" height="24" rx="7" fill="#1e150b"/>
+
+    <!-- Flagpole on Main Bastion -->
+    <line x1="1105" y1="230" x2="1105" y2="170" stroke="#f0f0f0" stroke-width="3"/>
+    <!-- Turkish Flag -->
+    <rect x="1105" y="170" width="45" height="30" fill="#E30A17" rx="1"/>
+    <!-- Crescent & Star -->
+    <circle cx="1120" cy="185" r="7" fill="#ffffff"/>
+    <circle cx="1122" cy="185" r="5.5" fill="#E30A17"/>
+    <polygon points="1127,185 1130,181 1134,184 1130,187" fill="#ffffff"/>
+
+    <!-- Tower 3 -->
+    <rect x="1150" y="290" width="60" height="120" rx="3"/>
+    <polygon points="1145,290 1215,290 1210,280 1150,280"/>
+    <rect x="1155" y="272" width="10" height="10"/>
+    <rect x="1175" y="272" width="10" height="10"/>
+    <rect x="1195" y="272" width="10" height="10"/>
+    
+    <!-- Outer fortifications -->
+    <path d="M780,420 L1300,420 L1300,560 L780,560 Z" fill="#4d3a24" opacity="0.8"/>
+    <!-- Traditional Antep houses silhouette below hill -->
+    <rect x="680" y="470" width="40" height="40" fill="#352616"/>
+    <rect x="725" y="460" width="50" height="50" fill="#2d2012"/>
+    <rect x="780" y="475" width="45" height="35" fill="#382817"/>
+    <rect x="830" y="465" width="55" height="45" fill="#291c0e"/>
+  </g>
+
+  <!-- Minarets in city horizon -->
+  <line x1="860" y1="470" x2="860" y2="390" stroke="#5a452a" stroke-width="4"/>
+  <polygon points="856,390 864,390 860,370" fill="#5a452a"/>
+  
+  <line x1="1260" y1="460" x2="1260" y2="360" stroke="#4a3721" stroke-width="5"/>
+  <polygon points="1255,360 1265,360 1260,335" fill="#4a3721"/>
+
+  <!-- Warm Atmospheric Dusk Overlay for clear text reading -->
+  <rect width="1400" height="600" fill="url(#darkOverlay)"/>
+</svg>
