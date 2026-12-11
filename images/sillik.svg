@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="sPlate" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </radialGradient>
+    <linearGradient id="crepeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="slShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" fill="#f8fafc"/>
+
+  <!-- Plate -->
+  <ellipse cx="200" cy="155" rx="160" ry="105" fill="url(#sPlate)" filter="url(#slShadow)"/>
+  <ellipse cx="200" cy="155" rx="140" ry="85" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Rolled Crepe Pieces (Şıllık Tatlısı Ruloları) -->
+  <!-- Roll 1 (Back left) -->
+  <g transform="translate(100, 100)">
+    <rect x="0" y="0" width="80" height="30" rx="10" fill="url(#crepeGrad)"/>
+    <ellipse cx="80" cy="15" rx="7" ry="14" fill="#92400e"/> <!-- Walnut filling end -->
+    <ellipse cx="0" cy="15" rx="7" ry="14" fill="#d97706"/>
+    <!-- Pistachio garnish -->
+    <ellipse cx="40" cy="6" rx="14" ry="5" fill="#15803d"/>
+  </g>
+
+  <!-- Roll 2 (Back right) -->
+  <g transform="translate(200, 100)">
+    <rect x="0" y="0" width="85" height="30" rx="10" fill="url(#crepeGrad)"/>
+    <ellipse cx="85" cy="15" rx="7" ry="14" fill="#92400e"/>
+    <ellipse cx="0" cy="15" rx="7" ry="14" fill="#d97706"/>
+    <ellipse cx="42" cy="6" rx="14" ry="5" fill="#15803d"/>
+  </g>
+
+  <!-- Roll 3 (Front left) -->
+  <g transform="translate(115, 140)">
+    <rect x="0" y="0" width="85" height="32" rx="11" fill="url(#crepeGrad)"/>
+    <ellipse cx="85" cy="16" rx="8" ry="15" fill="#92400e"/>
+    <ellipse cx="0" cy="16" rx="8" ry="15" fill="#d97706"/>
+    <ellipse cx="42" cy="7" rx="16" ry="6" fill="#15803d"/>
+    <circle cx="40" cy="7" r="2" fill="#22c55e"/>
+    <circle cx="48" cy="8" r="2" fill="#4ade80"/>
+  </g>
+
+  <!-- Roll 4 (Front right) -->
+  <g transform="translate(205, 140)">
+    <rect x="0" y="0" width="85" height="32" rx="11" fill="url(#crepeGrad)"/>
+    <ellipse cx="85" cy="16" rx="8" ry="15" fill="#92400e"/>
+    <ellipse cx="0" cy="16" rx="8" ry="15" fill="#d97706"/>
+    <ellipse cx="42" cy="7" rx="16" ry="6" fill="#15803d"/>
+    <circle cx="42" cy="7" r="2" fill="#22c55e"/>
+    <circle cx="49" cy="8" r="2" fill="#4ade80"/>
+  </g>
+
+  <!-- Honey Syrup Puddle on plate (Sade Yağlı Bal/Şerbet Sosu) -->
+  <ellipse cx="200" cy="180" rx="75" ry="18" fill="#f59e0b" opacity="0.35"/>
+  <circle cx="160" cy="190" r="3" fill="#d97706" opacity="0.7"/>
+  <circle cx="230" cy="188" r="2.5" fill="#d97706" opacity="0.7"/>
+  <!-- Pistachio powder sprinkles -->
+  <circle cx="140" cy="185" r="1.5" fill="#15803d"/>
+  <circle cx="245" cy="182" r="1.5" fill="#15803d"/>
+  <circle cx="190" cy="195" r="1.5" fill="#22c55e"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="kebabGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="30%" stop-color="#991b1b"/>
+      <stop offset="70%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <filter id="kShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" fill="#f8fafc"/>
+  
+  <!-- Rectangular Wooden Serving Board -->
+  <rect x="40" y="50" width="320" height="200" rx="16" fill="#e2e8f0" filter="url(#kShadow)"/>
+  <rect x="48" y="58" width="304" height="184" rx="12" fill="#ffffff"/>
+
+  <!-- Warm Thin Lavash Bread underneath -->
+  <path d="M 70,80 Q 200,75 330,85 Q 320,215 75,210 Z" fill="#fef3c7" stroke="#fde047" stroke-width="1.5"/>
+
+  <!-- Char-grilled Kebab Skewer 1 (Adana / Antep Kıyma Kebabı) -->
+  <g transform="translate(85, 110)">
+    <rect x="0" y="0" width="230" height="26" rx="6" fill="url(#kebabGrad)"/>
+    <!-- Grill marks -->
+    <line x1="25" y1="0" x2="25" y2="26" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="60" y1="0" x2="60" y2="26" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="95" y1="0" x2="95" y2="26" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="130" y1="0" x2="130" y2="26" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="165" y1="0" x2="165" y2="26" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="200" y1="0" x2="200" y2="26" stroke="#262626" stroke-width="3" opacity="0.7"/>
+  </g>
+
+  <!-- Kebab Skewer 2 (Kuşbaşı Şiş Kebap) -->
+  <g transform="translate(85, 145)">
+    <rect x="0" y="0" width="230" height="24" rx="6" fill="url(#kebabGrad)"/>
+    <!-- Grill marks -->
+    <line x1="30" y1="0" x2="30" y2="24" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="70" y1="0" x2="70" y2="24" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="110" y1="0" x2="110" y2="24" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="150" y1="0" x2="150" y2="24" stroke="#262626" stroke-width="3" opacity="0.7"/>
+    <line x1="190" y1="0" x2="190" y2="24" stroke="#262626" stroke-width="3" opacity="0.7"/>
+  </g>
+
+  <!-- Roasted Tomatoes (Köz Domatesler) -->
+  <circle cx="100" cy="195" r="14" fill="#dc2626"/>
+  <ellipse cx="98" cy="190" rx="5" ry="3" fill="#1e293b" opacity="0.6"/> <!-- Char mark -->
+  
+  <circle cx="135" cy="195" r="14" fill="#dc2626"/>
+  <ellipse cx="132" cy="192" rx="4" ry="2" fill="#1e293b" opacity="0.6"/>
+
+  <!-- Roasted Long Green Peppers (Köz Biber) -->
+  <path d="M 165,195 Q 210,185 240,200" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
+  <line x1="190" y1="191" x2="198" y2="191" stroke="#1e293b" stroke-width="3"/>
+
+  <!-- Sumac Onion & Parsley Salad (Sumaklı Maydanozlu Soğan Salatası) -->
+  <g transform="translate(255, 175)">
+    <!-- Onion rings -->
+    <path d="M 10,10 Q 30,5 50,15" fill="none" stroke="#f1f5f9" stroke-width="3"/>
+    <path d="M 15,20 Q 35,15 45,25" fill="none" stroke="#f1f5f9" stroke-width="3"/>
+    <!-- Sumac flecks -->
+    <circle cx="20" cy="12" r="1.5" fill="#881337"/>
+    <circle cx="35" cy="14" r="1.5" fill="#881337"/>
+    <circle cx="28" cy="22" r="1.5" fill="#881337"/>
+    <!-- Parsley leaves -->
+    <circle cx="42" cy="10" r="2.5" fill="#15803d"/>
+    <circle cx="25" cy="28" r="2.5" fill="#16a34a"/>
+  </g>
+</svg>

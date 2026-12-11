@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="baklavaGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="baklavaGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background table surface -->
+  <rect width="400" height="300" fill="#f8fafc"/>
+  <rect width="400" height="300" fill="#78350f" opacity="0.04"/>
+
+  <!-- Elegant Plate -->
+  <ellipse cx="200" cy="165" rx="175" ry="105" fill="url(#plateGrad)" filter="url(#shadow)"/>
+  <ellipse cx="200" cy="165" rx="145" ry="85" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Golden Baklava Pieces (3 diamond/square cut slices) -->
+  
+  <!-- Slice 1 (Left-back) -->
+  <g transform="translate(90, 85)">
+    <!-- Base 3D body -->
+    <polygon points="40,25 90,5 110,35 60,55" fill="#b45309"/>
+    <polygon points="40,25 60,55 60,95 40,65" fill="#78350f"/>
+    <polygon points="60,55 110,35 110,75 60,95" fill="url(#baklavaGrad2)"/>
+    <!-- Top golden crust -->
+    <polygon points="40,25 90,5 110,35 60,55" fill="url(#baklavaGrad1)"/>
+    <!-- Pistachio crumbs on top (Yeşil Antep fıstığı) -->
+    <ellipse cx="75" cy="30" rx="18" ry="8" fill="#15803d"/>
+    <circle cx="70" cy="28" r="3" fill="#22c55e"/>
+    <circle cx="80" cy="32" r="2.5" fill="#4ade80"/>
+    <circle cx="76" cy="27" r="2" fill="#166534"/>
+  </g>
+
+  <!-- Slice 2 (Right-back) -->
+  <g transform="translate(180, 80)">
+    <polygon points="40,25 90,5 110,35 60,55" fill="#b45309"/>
+    <polygon points="40,25 60,55 60,95 40,65" fill="#78350f"/>
+    <polygon points="60,55 110,35 110,75 60,95" fill="url(#baklavaGrad2)"/>
+    <polygon points="40,25 90,5 110,35 60,55" fill="url(#baklavaGrad1)"/>
+    <ellipse cx="75" cy="30" rx="18" ry="8" fill="#15803d"/>
+    <circle cx="73" cy="29" r="3" fill="#22c55e"/>
+    <circle cx="82" cy="31" r="2.5" fill="#4ade80"/>
+  </g>
+
+  <!-- Slice 3 (Center-front, hero slice) -->
+  <g transform="translate(130, 115)">
+    <!-- Shadow underneath -->
+    <ellipse cx="80" cy="100" rx="45" ry="15" fill="#000000" opacity="0.25"/>
+    <!-- Layers / Side -->
+    <polygon points="40,25 60,60 60,105 40,70" fill="#78350f"/>
+    <polygon points="60,60 120,40 120,85 60,105" fill="url(#baklavaGrad2)"/>
+    <!-- Layer lines (40 kat yufka efekti) -->
+    <line x1="60" y1="68" x2="120" y2="48" stroke="#fef3c7" stroke-width="1.5" opacity="0.6"/>
+    <line x1="60" y1="76" x2="120" y2="56" stroke="#15803d" stroke-width="2.5"/> <!-- Pistachio layer in center -->
+    <line x1="60" y1="84" x2="120" y2="64" stroke="#fef3c7" stroke-width="1.5" opacity="0.6"/>
+    <line x1="60" y1="92" x2="120" y2="72" stroke="#fef3c7" stroke-width="1.5" opacity="0.6"/>
+    
+    <!-- Top Crust with golden honey sheen -->
+    <polygon points="40,25 100,5 120,40 60,60" fill="url(#baklavaGrad1)"/>
+    <!-- Gloss highlight -->
+    <polygon points="50,26 95,10 105,25 60,42" fill="#fef08a" opacity="0.45"/>
+    
+    <!-- Ground pistachio mound on top -->
+    <ellipse cx="80" cy="33" rx="22" ry="10" fill="#15803d"/>
+    <circle cx="74" cy="31" r="3.5" fill="#22c55e"/>
+    <circle cx="85" cy="35" r="3" fill="#4ade80"/>
+    <circle cx="81" cy="29" r="2.5" fill="#86efac"/>
+    <circle cx="90" cy="32" r="2" fill="#14532d"/>
+  </g>
+
+  <!-- Syrup drops and pistachio scatter on plate -->
+  <circle cx="115" cy="210" r="3" fill="#ca8a04" opacity="0.8"/>
+  <circle cx="120" cy="215" r="1.5" fill="#ca8a04" opacity="0.7"/>
+  <circle cx="280" cy="205" r="2.5" fill="#15803d"/>
+  <circle cx="285" cy="208" r="1.5" fill="#22c55e"/>
+  <circle cx="270" cy="215" r="2" fill="#166534"/>
+  <circle cx="150" cy="225" r="2" fill="#22c55e"/>
+</svg>

@@ -1,176 +1,262 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Türk Mutfağı - Ana Sayfa</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türk Mutfağı | 81 İlde, 81 Lezzet - Ana Sayfa</title>
+  <!-- Temel Stil Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- ===== HEADER ===== -->
-    <header class="header">
-        <div class="header-logo">
-            <div class="logo-icon">🍽</div>
-            <div>
-                <h1>Türk Mutfağı</h1>
-                <span>81 İl, 81 Lezzet</span>
-            </div>
+  <!-- ========================================================================
+       ÜST MENÜ / NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <!-- Logo ve Başlık -->
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.svg" alt="Türk Mutfağı Logo" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title">Türk Mutfağı</span>
+            <span class="brand-subtitle">81 İlde, 81 Lezzet</span>
+          </div>
+        </a>
+
+        <!-- Menü Linkleri -->
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link active">Ana Sayfa</a></li>
+          <li><a href="iller.html" class="nav-link">İller</a></li>
+          <li><a href="arama.html" class="nav-link">Yemekler</a></li>
+          <li><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+        </ul>
+
+        <!-- Sağ Aksiyon Butonları -->
+        <div class="nav-actions">
+          <a href="arama.html" class="nav-search-btn" title="Yemek ve İl Ara">
+            <span>🔍</span> Ara
+          </a>
+          <!-- Mobil Hamburger Butonu -->
+          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menüyü Aç">☰</button>
         </div>
-        <button class="mobile-menu-btn">☰</button>
-        <nav class="header-nav">
-            <a href="index.html" class="active">Ana Sayfa</a>
-            <a href="iller.html">İller</a>
-            <a href="yemek-detay.html">Yemekler</a>
-            <a href="#">Hakkımızda</a>
-        </nav>
-        <button class="header-search-btn">🔍</button>
-    </header>
+      </nav>
+    </div>
+  </header>
 
-    <!-- ===== HERO BÖLÜMÜ ===== -->
-    <section class="hero">
-        <h2>Türkiye'nin Geleneksel Lezzetlerini Keşfedin</h2>
-        <p>81 ilin yöresel yemekleri, tarifleri ve kültürel özellikleriyle Türkiye'nin zengin mutfak kültürünü birlikte keşfedelim.</p>
+  <main>
+    <!-- ========================================================================
+         1. HERO BÖLÜMÜ (KARŞILAMA, ARAMA VE ÖZELLİK ROZETLERİ)
+         ======================================================================== -->
+    <section class="hero-section">
+      <div class="container hero-content">
+        <h1 class="hero-title">Türkiye'nin Geleneksel Lezzetlerini Keşfedin</h1>
+        <p class="hero-subtitle">
+          81 ilin yöresel yemekleri, tarifleri ve kültürel özellikleriyle Türkiye'nin zengin mutfak kültürünü birlikte keşfedelim.
+        </p>
 
-        <!-- Arama Çubuğu -->
-        <form class="search-bar">
-            <input type="text" placeholder="İl veya yemek adı ile arama yapın...">
-            <button type="submit">🔍</button>
+        <!-- Arama Formu -->
+        <form class="hero-search-box" id="heroSearchForm" action="arama.html" method="GET">
+          <input type="text" id="heroSearchInput" name="q" placeholder="İl veya yemek adı ile arama yapın..." required>
+          <button type="submit" class="hero-search-btn">
+            <span>🔍</span> Ara
+          </button>
         </form>
 
-        <!-- İstatistikler -->
-        <div class="stats">
-            <div class="stat-item">
-                <div class="stat-icon">📍</div>
-                <div>
-                    <strong>81</strong>
-                    <small>İl</small>
-                </div>
+        <!-- 4 Adet İstatistik / Özellik Kutusu -->
+        <div class="hero-stats-grid">
+          <div class="stat-item">
+            <span class="stat-icon">🗺️</span>
+            <div class="stat-text">
+              <strong>81</strong>
+              <span>İl</span>
             </div>
-            <div class="stat-item">
-                <div class="stat-icon">🍲</div>
-                <div>
-                    <strong>Binlerce</strong>
-                    <small>Yöresel Yemek</small>
-                </div>
+          </div>
+
+          <div class="stat-item">
+            <span class="stat-icon">🍽️</span>
+            <div class="stat-text">
+              <strong>Binlerce</strong>
+              <span>Yöresel Yemek</span>
             </div>
-            <div class="stat-item">
-                <div class="stat-icon">📖</div>
-                <div>
-                    <strong>Geleneksel</strong>
-                    <small>Tarifler</small>
-                </div>
+          </div>
+
+          <div class="stat-item">
+            <span class="stat-icon">📖</span>
+            <div class="stat-text">
+              <strong>Geleneksel</strong>
+              <span>Tarifler</span>
             </div>
-            <div class="stat-item">
-                <div class="stat-icon">❤️</div>
-                <div>
-                    <strong>Kültürel</strong>
-                    <small>Miras</small>
-                </div>
+          </div>
+
+          <div class="stat-item">
+            <span class="stat-icon">❤️</span>
+            <div class="stat-text">
+              <strong>Kültürel</strong>
+              <span>Miras</span>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ===== ÖNE ÇIKAN LEZZETLER ===== -->
-    <section class="featured-section">
-        <h2 class="section-title">Bölgelerimizden Öne Çıkan Lezzetler</h2>
-        <div class="featured-grid">
-
-            <!-- Kart 1: Antep Baklavası -->
-            <a href="yemek-detay.html" class="food-card">
-                <div class="food-card-img" style="background-image: url('https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=400');">
-                    <span class="card-badge">Gaziantep</span>
-                </div>
-                <div class="food-card-body">
-                    <h3>Antep Baklavası</h3>
-                    <span class="card-location">Gaziantep</span>
-                    <span class="card-category">Tatlı</span>
-                </div>
-            </a>
-
-            <!-- Kart 2: Mantı -->
-            <a href="yemek-detay.html" class="food-card">
-                <div class="food-card-img" style="background-image: url('https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=400');">
-                    <span class="card-badge">Kayseri</span>
-                </div>
-                <div class="food-card-body">
-                    <h3>Mantı</h3>
-                    <span class="card-location">Kayseri</span>
-                    <span class="card-category">Ana Yemek</span>
-                </div>
-            </a>
-
-            <!-- Kart 3: Hamsi Tava -->
-            <a href="yemek-detay.html" class="food-card">
-                <div class="food-card-img" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400');">
-                    <span class="card-badge">Trabzon</span>
-                </div>
-                <div class="food-card-body">
-                    <h3>Hamsi Tava</h3>
-                    <span class="card-location">Trabzon</span>
-                    <span class="card-category">Balık</span>
-                </div>
-            </a>
-
-            <!-- Kart 4: Testi Kebabı -->
-            <a href="yemek-detay.html" class="food-card">
-                <div class="food-card-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=400');">
-                    <span class="card-badge">Nevşehir</span>
-                </div>
-                <div class="food-card-body">
-                    <h3>Testi Kebabı</h3>
-                    <span class="card-location">Nevşehir</span>
-                    <span class="card-category">Kebap</span>
-                </div>
-            </a>
-
-            <!-- Kart 5: İskender Kebap -->
-            <a href="yemek-detay.html" class="food-card">
-                <div class="food-card-img" style="background-image: url('https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400');">
-                    <span class="card-badge">Bursa</span>
-                </div>
-                <div class="food-card-body">
-                    <h3>İskender Kebap</h3>
-                    <span class="card-location">Bursa</span>
-                    <span class="card-category">Kebap</span>
-                </div>
-            </a>
-
+    <!-- ========================================================================
+         2. BÖLGELERİMİZDEN ÖNE ÇIKAN LEZZETLER (4 KART)
+         ======================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Bölgelerimizden Öne Çıkan Lezzetler</h2>
+          <p class="section-subtitle">Türkiye'nin dört bir yanından damağınızda unutulmaz izler bırakacak seçkin geleneksel tarifler.</p>
         </div>
+
+        <!-- Arama, Kategori Filtresi ve Sıralama Kontrol Çubuğu -->
+        <div class="featured-controls">
+          <div class="featured-search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="featuredSearchInput" placeholder="Lezzet veya il adına göre filtrele...">
+          </div>
+
+          <div class="featured-selects">
+            <select id="featuredCategoryFilter" class="filter-select" aria-label="Kategori Filtresi">
+              <option value="all">Tüm Kategoriler</option>
+              <option value="Tatlı">Tatlı</option>
+              <option value="Hamur İşi">Hamur İşi</option>
+              <option value="Deniz Ürünü">Deniz Ürünü</option>
+              <option value="Et Yemeği">Et Yemeği</option>
+            </select>
+
+            <select id="featuredSortSelect" class="filter-select" aria-label="Sıralama Ölçütü">
+              <option value="default">Sıralama: Varsayılan</option>
+              <option value="rating-desc">Puana Göre (Yüksekten Düşüğe)</option>
+              <option value="rating-asc">Puana Göre (Düşükten Yükseğe)</option>
+              <option value="name-asc">Yemek Adı (A - Z)</option>
+              <option value="name-desc">Yemek Adı (Z - A)</option>
+              <option value="city-asc">İl Adı (A - Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="featuredEmptyMsg" class="empty-results-msg" style="display: none;">
+          Seçtiğiniz arama veya kategori kriterine uygun öne çıkan lezzet bulunamadı.
+          <a href="iller.html" class="btn-detail" style="margin-left: 8px;">81 İli İncele →</a>
+        </p>
+
+        <div class="food-grid" id="featuredFoodGrid">
+          <!-- Kart 1: Antep Baklavası (Gaziantep) -->
+          <article class="food-card" data-order="1" data-title="Antep Baklavası" data-city="Gaziantep" data-category="Tatlı" data-rating="4.8">
+            <div class="food-card-img-wrap">
+              <img src="images/baklava.svg" alt="Antep Baklavası" class="food-card-img">
+              <span class="food-card-badge">Tatlı</span>
+            </div>
+            <div class="food-card-body">
+              <h3 class="food-card-title">Antep Baklavası</h3>
+              <span class="food-card-city">Gaziantep</span>
+              <p class="food-card-desc">İncecik 40 kat yufkası, yemyeşil boz fıstığı ve hakiki sade yağıyla UNESCO tescilli efsane.</p>
+              <div class="food-card-footer">
+                <span class="food-card-rating"><span class="star">★</span> 4.8 (232 yorum)</span>
+                <a href="yemek-detay.html" class="btn-detail">Tarife Git →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kart 2: Mantı (Kayseri) -->
+          <article class="food-card" data-order="2" data-title="Mantı" data-city="Kayseri" data-category="Hamur İşi" data-rating="4.9">
+            <div class="food-card-img-wrap">
+              <img src="images/manti.svg" alt="Kayseri Mantısı" class="food-card-img">
+              <span class="food-card-badge">Hamur İşi</span>
+            </div>
+            <div class="food-card-body">
+              <h3 class="food-card-title">Mantı</h3>
+              <span class="food-card-city">Kayseri</span>
+              <p class="food-card-desc">Bir kaşığa 40 adet sığan minik bohçalar, sarımsaklı yoğurt ve kızgın tereyağlı sumak sosu.</p>
+              <div class="food-card-footer">
+                <span class="food-card-rating"><span class="star">★</span> 4.9 (245 yorum)</span>
+                <a href="arama.html?q=mant%C4%B1" class="btn-detail">Tarife Git →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kart 3: Hamsi Tava (Trabzon) -->
+          <article class="food-card" data-order="3" data-title="Hamsi Tava" data-city="Trabzon" data-category="Deniz Ürünü" data-rating="4.7">
+            <div class="food-card-img-wrap">
+              <img src="images/hamsi.svg" alt="Trabzon Hamsi Tava" class="food-card-img">
+              <span class="food-card-badge">Deniz Ürünü</span>
+            </div>
+            <div class="food-card-body">
+              <h3 class="food-card-title">Hamsi Tava</h3>
+              <span class="food-card-city">Trabzon</span>
+              <p class="food-card-desc">Mısır ununa bulanarak kızgın tavada dairesel dizilip çıtır çıtır pişirilen Karadeniz klasiği.</p>
+              <div class="food-card-footer">
+                <span class="food-card-rating"><span class="star">★</span> 4.7 (189 yorum)</span>
+                <a href="arama.html?q=hamsi" class="btn-detail">Tarife Git →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kart 4: Testi Kebabı (İzmir / Nevşehir) -->
+          <article class="food-card" data-order="4" data-title="Testi Kebabı" data-city="Nevşehir / Yozgat" data-category="Et Yemeği" data-rating="4.6">
+            <div class="food-card-img-wrap">
+              <img src="images/testi-kebabi.svg" alt="Testi Kebabı" class="food-card-img">
+              <span class="food-card-badge">Et Yemeği</span>
+            </div>
+            <div class="food-card-body">
+              <h3 class="food-card-title">Testi Kebabı</h3>
+              <span class="food-card-city">Nevşehir / Yozgat</span>
+              <p class="food-card-desc">Toprak testide kısık odun ateşinde saatlerce demlenen, masada kırılan nefis et güveci.</p>
+              <div class="food-card-footer">
+                <span class="food-card-rating"><span class="star">★</span> 4.6 (142 yorum)</span>
+                <a href="arama.html?q=testi" class="btn-detail">Tarife Git →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-col">
-                <h4>Türk Mutfağı</h4>
-                <p>Türkiye'nin 81 ilinin yöresel lezzetlerini, geleneksel tariflerini ve kültürel zenginliklerini keşfedin.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Sayfalar</h4>
-                <a href="index.html">Ana Sayfa</a>
-                <a href="iller.html">İller</a>
-                <a href="yemek-detay.html">Yemekler</a>
-                <a href="arama.html">Arama</a>
-            </div>
-            <div class="footer-col">
-                <h4>Bölgeler</h4>
-                <a href="iller.html">Marmara</a>
-                <a href="iller.html">Ege</a>
-                <a href="iller.html">Akdeniz</a>
-                <a href="iller.html">İç Anadolu</a>
-            </div>
-            <div class="footer-col">
-                <h4>İletişim</h4>
-                <a href="#">info@turkmutfagi.com</a>
-                <a href="#">Hakkımızda</a>
-            </div>
+  <!-- ========================================================================
+       ALT BİLGİ (FOOTER)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col-about">
+          <h4 class="footer-title">Türk Mutfağı Portalı</h4>
+          <p class="footer-text">
+            Web Tasarım Dersi Projesi olarak hazırlanan bu arayüz; Türkiye'nin 81 iline ait zengin mutfak mirasını, geleneksel tariflerini ve gastronomi kültürünü tanıtmak amacıyla tasarlanmıştır.
+          </p>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Türk Mutfağı - Tüm hakları saklıdır. | Web Tasarım Dersi Projesi</p>
-        </div>
-    </footer>
 
-    <script src="js/main.js"></script>
+        <div>
+          <h4 class="footer-title">Hızlı Bağlantılar</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="iller.html">İl Seçimi ve Harita</a></li>
+            <li><a href="il-detay.html">Gaziantep Mutfağı</a></li>
+            <li><a href="yemek-detay.html">Antep Baklavası Tarifi</a></li>
+            <li><a href="arama.html">Tarif Arama ve Filtreleme</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Proje Künyesi</h4>
+          <ul class="footer-links">
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a>Web Tasarım Dersi</a></li>
+            <li><a>HTML5 • CSS3 • Vanilla JS</a></li>
+            <li><a>Mobil Uyumlu Tasarım</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Türk Mutfağı Projesi - Tüm Hakları Saklıdır. Web Tasarım Dersi Arayüz Tasarımı.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Temel JavaScript Dosyası -->
+  <script src="js/main.js"></script>
 </body>
 </html>
