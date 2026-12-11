@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 450" width="1400" height="450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="gSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#192a3e"/>
+      <stop offset="50%" stop-color="#463629"/>
+      <stop offset="100%" stop-color="#845e3c"/>
+    </linearGradient>
+    <linearGradient id="overlayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="1400" height="450" fill="url(#gSky)"/>
+
+  <!-- City Skyline / Historical Gaziantep Panorama -->
+  <path d="M0,320 Q200,290 400,310 T800,280 T1100,290 T1400,270 L1400,450 L0,450 Z" fill="#2d2218"/>
+
+  <!-- Ancient Castle & Minarets -->
+  <g fill="#4e3c2c">
+    <!-- Minaret 1 -->
+    <rect x="250" y="210" width="8" height="110"/>
+    <polygon points="248,210 260,210 254,180"/>
+    <rect x="246" y="240" width="16" height="5"/>
+
+    <!-- Castle Ramparts in background -->
+    <polygon points="500,280 500,210 540,210 540,280"/>
+    <polygon points="540,230 650,230 650,280 540,280"/>
+    <polygon points="650,200 720,200 720,280 650,280"/>
+    <polygon points="720,240 850,240 850,300 720,300"/>
+
+    <!-- Minaret 2 (Tall Kurtuluş Mosque) -->
+    <rect x="920" y="160" width="10" height="150"/>
+    <polygon points="917,160 933,160 925,120"/>
+    <rect x="915" y="200" width="20" height="6"/>
+    <rect x="915" y="240" width="20" height="6"/>
+
+    <!-- Domes -->
+    <ellipse cx="880" cy="270" rx="35" ry="25"/>
+    <ellipse cx="980" cy="280" rx="45" ry="30"/>
+    <ellipse cx="1070" cy="290" rx="30" ry="20"/>
+
+    <!-- City Houses Texture -->
+    <rect x="320" y="260" width="40" height="50" fill="#38291d"/>
+    <rect x="370" y="270" width="35" height="40" fill="#2d2015"/>
+    <rect x="420" y="255" width="50" height="55" fill="#3a2b1f"/>
+    <rect x="740" y="270" width="60" height="40" fill="#322419"/>
+  </g>
+
+  <!-- Warm ambient light particles -->
+  <circle cx="200" cy="180" r="1.5" fill="#ffd599" opacity="0.6"/>
+  <circle cx="450" cy="120" r="2" fill="#ffd599" opacity="0.8"/>
+  <circle cx="820" cy="140" r="1.5" fill="#ffd599" opacity="0.7"/>
+  <circle cx="1150" cy="160" r="2" fill="#ffd599" opacity="0.5"/>
+
+  <!-- Overlay for readability -->
+  <rect width="1400" height="450" fill="url(#overlayGrad)"/>
+</svg>

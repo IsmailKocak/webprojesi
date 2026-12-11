@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="panGrad" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="70%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <linearGradient id="fishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="40%" stop-color="#d97706"/>
+      <stop offset="80%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="hShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" fill="#f8fafc"/>
+
+  <!-- Pan Handle -->
+  <rect x="20" y="142" width="70" height="16" rx="5" fill="#334155" filter="url(#hShadow)"/>
+
+  <!-- Black Cast Iron Tava / Pan -->
+  <circle cx="210" cy="150" r="125" fill="url(#panGrad)" filter="url(#hShadow)"/>
+  <circle cx="210" cy="150" r="115" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+
+  <!-- Radial Ring of Golden Hamsi Fish (Trabzon Hamsi Tava) -->
+  <g transform="translate(210, 150)">
+    <!-- 16 Fishes arranged radially in a circular pan -->
+    <!-- Fish generator template: rotated across angles -->
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(0)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(22.5)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(45)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(67.5)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(90)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(112.5)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(135)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(157.5)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(180)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(202.5)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(225)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(247.5)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(270)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(292.5)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(315)"/>
+    <path d="M 15,-5 Q 60,-15 95,-3 Q 70,5 15,5 Z" fill="url(#fishGrad)" stroke="#b45309" stroke-width="0.8" transform="rotate(337.5)"/>
+
+    <!-- Corn Flour crispy flecks -->
+    <circle cx="40" cy="30" r="1.5" fill="#fde047"/>
+    <circle cx="-35" cy="45" r="1.5" fill="#fde047"/>
+    <circle cx="50" cy="-40" r="1.5" fill="#fde047"/>
+    <circle cx="-60" cy="-25" r="1.5" fill="#fde047"/>
+
+    <!-- Center Lemon Slice (Limon Dilimi) -->
+    <circle cx="0" cy="0" r="28" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    <circle cx="0" cy="0" r="24" fill="#facc15"/>
+    <!-- Lemon segments -->
+    <path d="M 0,0 L 15,15" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 0,0 L -15,15" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 0,0 L 15,-15" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 0,0 L -15,-15" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 0,0 L 0,22" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 0,0 L 0,-22" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 0,0 L 22,0" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M 0,0 L -22,0" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="5" fill="#ffffff"/>
+
+    <!-- Parsley leaf (Maydanoz) -->
+    <path d="M 15,-20 Q 25,-35 35,-25 Q 25,-15 15,-20 Z" fill="#15803d"/>
+    <path d="M -20,-18 Q -30,-32 -40,-20 Q -28,-12 -20,-18 Z" fill="#16a34a"/>
+  </g>
+</svg>

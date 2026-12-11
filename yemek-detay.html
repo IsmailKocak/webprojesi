@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antep Baklavası Tarifi | Türk Mutfağı - 81 İlde, 81 Lezzet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       ÜST MENÜ / NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.svg" alt="Türk Mutfağı Logo" class="brand-logo-img">
+          <div class="brand-text">
+            <span class="brand-title">Türk Mutfağı</span>
+            <span class="brand-subtitle">81 İlde, 81 Lezzet</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="iller.html" class="nav-link">İller</a></li>
+          <li><a href="arama.html" class="nav-link active">Yemekler</a></li>
+          <li><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="arama.html" class="nav-search-btn" title="Yemek ve İl Ara">
+            <span>🔍</span> Ara
+          </a>
+          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menüyü Aç">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+        <li class="breadcrumb-separator">&gt;</li>
+        <li class="breadcrumb-item"><a href="iller.html">İller</a></li>
+        <li class="breadcrumb-separator">&gt;</li>
+        <li class="breadcrumb-item"><a href="il-detay.html">Gaziantep</a></li>
+        <li class="breadcrumb-separator">&gt;</li>
+        <li class="breadcrumb-item active" aria-current="page">Antep Baklavası</li>
+      </ol>
+    </nav>
+
+    <!-- Tarif Detay Kartı -->
+    <article class="recipe-detail-card">
+      <!-- Üst Bilgi Izgarası (Görsel Sol / Detay Sağ) -->
+      <div class="recipe-header-grid">
+        <div class="recipe-hero-image-wrap">
+          <img src="images/baklava.svg" alt="Antep Baklavası Sunumu" class="recipe-hero-image">
+        </div>
+
+        <div class="recipe-info-col">
+          <div class="recipe-title-group">
+            <h1 class="recipe-main-title">Antep Baklavası</h1>
+            <span class="recipe-city-tag">(Gaziantep)</span>
+          </div>
+
+          <div class="recipe-rating-box">
+            <span class="stars">★★★★★</span>
+            <strong>4.8</strong> (232 yorum)
+          </div>
+
+          <p class="recipe-description">
+            Antep baklavası, incecik açılan hamuru, bol fıstığı ve özel şerbetiyle Türkiye'nin en bilinen tatlılarından biridir. Gaziantep mutfağının simgesi olan bu lezzet, yüzyıllardır geleneksel yöntemlerle hazırlanır ve UNESCO tarafından "Yaşayan İnsan Hazinesi" olarak kabul edilen ustalar tarafından yapılır.
+          </p>
+
+          <!-- 3 Rozet (Pişirme Süresi, Zorluk, Kişi Sayısı) -->
+          <div class="recipe-badges-row">
+            <div class="recipe-badge-item">
+              <span class="recipe-badge-icon">⏱️</span>
+              <div>
+                <span class="recipe-badge-label">Pişirme Süresi</span>
+                <div class="recipe-badge-val">45 dk</div>
+              </div>
+            </div>
+
+            <div class="recipe-badge-item">
+              <span class="recipe-badge-icon">⚡</span>
+              <div>
+                <span class="recipe-badge-label">Zorluk Seviyesi</span>
+                <div class="recipe-badge-val">Orta</div>
+              </div>
+            </div>
+
+            <div class="recipe-badge-item">
+              <span class="recipe-badge-icon">👥</span>
+              <div>
+                <span class="recipe-badge-label">Kişi Sayısı</span>
+                <div class="recipe-badge-val">8-10 Kişilik</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SEKMELER (MALZEMELER / YAPILIŞI / KÜLTÜREL ÖNEMİ)
+           ==================================================================== -->
+      <div class="recipe-tabs-container">
+        <!-- Sekme Başlıkları -->
+        <div class="recipe-tabs-nav" role="tablist">
+          <button class="tab-btn active" data-tab="tab-malzemeler" role="tab">Malzemeler</button>
+          <button class="tab-btn" data-tab="tab-yapilisi" role="tab">Yapılışı</button>
+          <button class="tab-btn" data-tab="tab-kulturel" role="tab">Kültürel Önemi</button>
+        </div>
+
+        <!-- 1. Sekme: Malzemeler -->
+        <div class="tab-pane active" id="tab-malzemeler" role="tabpanel">
+          <h3 style="margin-bottom: 16px; color: var(--color-primary-dark);">Gerekli Malzemeler</h3>
+          <ul class="ingredients-list">
+            <li>500 gr baklavalık özel un ve ince yufka</li>
+            <li>300 gr taze Antep fıstığı (ince çekilmiş boz fıstık)</li>
+            <li>200 gr eritilmiş sade yağ (tereyağı)</li>
+            <li>1 su bardağı toz şeker</li>
+            <li>1.5 su bardağı su</li>
+            <li>1 tatlı kaşığı taze limon suyu</li>
+          </ul>
+        </div>
+
+        <!-- 2. Sekme: Yapılışı -->
+        <div class="tab-pane" id="tab-yapilisi" role="tabpanel">
+          <h3 style="margin-bottom: 16px; color: var(--color-primary-dark);">Adım Adım Hazırlanışı</h3>
+          <ol class="steps-list">
+            <li>Yufkalar mermer tezgahta ipek tül inceliğinde açılır veya tepsi boyutuna göre özenle kesilir.</li>
+            <li>Katların arasına eritilmiş sade tereyağı sürülür ve orta kata bolca çekilmiş taze Antep fıstığı serpilir.</li>
+            <li>Kalan yufkalar kat kat dizilerek tepsiye yerleştirilir.</li>
+            <li>Baklava keskin bir bıçakla geleneksel havuç dilimi veya kare şeklinde dilimlenir, üzerine kızgın sade yağ gezdirilir.</li>
+            <li>Önceden 180°C'ye ısıtılmış fırında üzeri ve altı altın sarısı renk alana kadar yaklaşık 45 dakika pişirilir.</li>
+            <li>Şerbeti ayrı bir tencerede kaynatılıp hazırlanır, fırından yeni çıkan sıcak baklavanın üzerine ılık olarak dökülür.</li>
+          </ol>
+        </div>
+
+        <!-- 3. Sekme: Kültürel Önemi -->
+        <div class="tab-pane" id="tab-kulturel" role="tabpanel">
+          <h3 style="margin-bottom: 16px; color: var(--color-primary-dark);">Kültürel Miras ve Tarihçe</h3>
+          <div class="cultural-info-box">
+            <p>
+              Antep Baklavası, 2013 yılında Avrupa Birliği Komisyonu tarafından <strong>"Coğrafi İşaret"</strong> tescili alan <strong>ilk Türk ürünü</strong> olma unvanına sahiptir. Gaziantep mutfak kültüründe baklava yalnızca bir tatlı değil; düğünlerden bayramlara, kız istemelerden özel kutlamalara kadar asırlık bir ikram geleneğidir. 
+            </p>
+            <p style="margin-top: 10px;">
+              Gaziantep zanaatkarları tarafından usta-çırak ilişkisiyle nesilden nesile aktarılan baklavacılık, UNESCO Yaratıcı Şehirler Ağı'nda gastronomi alanında yer alan şehrin en önemli kültürel değeridir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aksiyon Butonları (Yazdır & Favori) -->
+      <div class="recipe-actions">
+        <button class="btn-primary" id="btnPrintRecipe">
+          <span>🖨️</span> Tarifi Yazdır
+        </button>
+        <button class="btn-secondary" id="btnFavorite">
+          <span>🤍</span> Favorilere Ekle
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Türk Mutfağı Projesi - Web Tasarım Dersi. Tüm Hakları Saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
